@@ -45,7 +45,7 @@ tray and 6 mm at its top edge.
 - **Lean** — 5° back; 28 mm from the board at the tray, 6 mm at the top edge of
   a 250 mm tall laptop. A taller laptop loses 0.9 mm of that gap per centimetre
   and touches the board at 319 mm.
-- **Hook** — 4.5 wide and 14.5 tall, with round ends; its 3 mm leg ends 3.3 mm
+- **Hook** — 4.5 wide and 14.5 tall, with round ends; its 3 mm leg ends 3.4 mm
   behind a 5 mm board.
 - **Drop** — 10.2 mm. The legs then overlap the back face of the board by 9.9 to
   11.3 mm.
@@ -60,6 +60,8 @@ tray and 6 mm at its top edge.
   play.
 - **Hook ends** — round, 0.25 mm from the round ends of the slot. The lower end
   settles into the slot's round bottom and centres itself.
+- **Board gap** — 0.4 mm between the plate and the back face of the board, the
+  clearance community guides recommend.
 - **Wall gap** — SKÅDIS stands about 15 mm off the wall with its own fittings,
   which leaves room for the legs.
 
@@ -99,11 +101,11 @@ touch:
 
 ## What is verified
 
-SolidCraft measures 184879.93 mm³ for the default design. That matches an
+SolidCraft measures 184893.01 mm³ for the default design. That matches an
 independent analytic model of the profile and the eight hooks within 0.001 %.
-Six other parameter sets build into one closed body and match as closely. The
-STL is watertight: 38994 triangles, no open edges and a volume within 0.02 % of
-the model.
+Six other parameter sets, tried before the board gap went from 0.3 to 0.4 mm,
+built into one closed body and matched as closely. The STL is watertight: 39140
+triangles, no open edges and a volume within 0.02 % of the model.
 
 Not verified: the part was neither printed nor fitted to a board. The print
 settings, the fit and the load figures above are engineering estimates.
