@@ -6,7 +6,7 @@
     {"command": "parameters.add", "params": {"name": "board_thickness", "expression": "5 mm", "comment": "SKADIS board thickness"}},
     {"command": "parameters.add", "params": {"name": "hook_side_clearance", "expression": "0.25 mm", "comment": "gap between hook and slot wall, per side"}},
     {"command": "parameters.add", "params": {"name": "hook_end_clearance", "expression": "0.25 mm", "comment": "gap between hook end and slot end"}},
-    {"command": "parameters.add", "params": {"name": "board_clearance", "expression": "0.3 mm", "comment": "gap between plate and back face of the board"}},
+    {"command": "parameters.add", "params": {"name": "board_clearance", "expression": "0.4 mm", "comment": "gap between plate and back face of the board"}},
     {"command": "parameters.add", "params": {"name": "hook_width", "expression": "slot_width - 2 * hook_side_clearance"}},
     {"command": "parameters.add", "params": {"name": "hook_height", "expression": "slot_height - 2 * hook_end_clearance"}},
     {"command": "parameters.add", "params": {"name": "tongue_height", "expression": "4.6 mm", "comment": "height of the round part that rests in the slot; at least hook_width"}},
