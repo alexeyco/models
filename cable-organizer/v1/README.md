@@ -1,7 +1,7 @@
 # cable-organizer v1
 
-A one-piece organizer for ten 4 mm cables. Three groups of spring clips hold
-three, four and three cables. Four tabs fasten the organizer to a wall or the
+A one-piece organizer for thirteen 4 mm cables. Three groups of spring clips
+hold four, five and four cables. Four tabs fasten the organizer to a wall or the
 underside of a desk.
 
 ![The organizer with four mounting tabs](render/front.png)
@@ -18,7 +18,7 @@ follows the curved spring walls from the base to the rounded tops.
   holes and their 8.5 mm countersinks for sag before mounting.
 - **Bed adhesion** — use a brim if the ends lift. Remove any brim from the cable
   entrances and the gaps at the base.
-- **Footprint** — 208.97 × 20 mm on the bed, 17.59 mm tall.
+- **Footprint** — 247.67 × 20 mm on the bed, 17.59 mm tall.
 
 ## Mount
 
@@ -26,8 +26,8 @@ The four tabs share the same mounting plane. Use four 4 mm countersunk screws
 suited to the surface. The seats match a 90° head 8.5 mm in diameter. Check the
 head diameter and angle before mounting.
 
-Measure along the row from the left end. The hole centers are at 6, 67.36,
-141.61 and 202.97 mm, halfway across the 17.59 mm width. Use the printed part as
+Measure along the row from the left end. The hole centers are at 6, 80.26,
+167.41 and 241.67 mm, halfway across the 17.59 mm width. Use the printed part as
 a template to account for shrinkage.
 
 Press each cable into the gap between two rounded spring walls. The walls flex
@@ -36,19 +36,19 @@ the same gap.
 
 ## Dimensions
 
-- **Size** — 208.97 mm along the row, 17.59 mm along the cables and 20 mm out
+- **Size** — 247.67 mm along the row, 17.59 mm along the cables and 20 mm out
   from the mounting surface.
-- **Groups** — 49.36, 62.26 and 49.36 mm long, including their end walls.
+- **Groups** — 62.26, 75.16 and 62.26 mm long, including their end walls.
 - **Pitch** — 12.90 mm between cable centers within a group.
 - **Backing** — 1.88 mm thick under the clips.
 - **Tabs** — 12 mm long and 4 mm thick, each with a 4.5 mm through hole.
 - **Countersinks** — 8.5 mm across at the face, 2 mm deep with a 90° included
   angle. The straight bore runs through the remaining 2 mm.
-- **Screw spacing** — 61.36, 74.26 and 61.36 mm between successive centers.
+- **Screw spacing** — 74.26, 87.16 and 74.26 mm between successive centers.
 
 ## Fit
 
-![The ten cable openings and hollow spring walls](render/back.png)
+![The thirteen cable openings and hollow spring walls](render/back.png)
 
 The narrowest gap between the spring walls is about 2.26 mm at rest. The walls
 need to spread by about 1.74 mm in total to admit a 4 mm cable. The rounded
@@ -74,11 +74,11 @@ forms the organizer. Four through cuts open the mounting holes.
 
 ## What is verified
 
-The calculated volume is 25226.601 mm³. SolidCraft reports 25226.601 mm³ and one
+The calculated volume is 30379.989 mm³. SolidCraft reports 30379.988 mm³ and one
 closed body. The bounding box matches the dimensions above. Two additional
 configurations at 18 and 22 mm depth also built as closed bodies and matched the
 calculated volumes and bounding boxes.
 
-The STL has 80442 triangles and no open edges. Its volume is 0.117 % larger than
-the solid. The organizer has yet to be printed or mounted. The fit of the cables
-and the spring action still need a physical test.
+The STL has 88404 triangles and no open edges. Its volume is 0.032 % smaller
+than the solid. The organizer has yet to be printed or mounted. The fit of the
+cables and the spring action still need a physical test.
