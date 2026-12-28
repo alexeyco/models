@@ -8,6 +8,7 @@ SOLIDCRAFT_CLI ?= solidcraft-cli
 SC := $(SOLIDCRAFT_CLI)
 MODEL := iholder-pro/v1
 CABLE := cable-organizer/v1
+PAPER := paper-holder/v1
 SCRATCH ?= $(patsubst %/,%,$(or $(TMPDIR),/tmp))/models-build
 RENDER_DEPS := $(MODEL)/iholder-pro.sc $(MODEL)/render/scene.json
 
@@ -16,6 +17,8 @@ LAY_ON_SIDE := {"bodies":["Holder"],"axis":[0,1,0],"angle":90,\
  "translate":["plate_drop","hook_reach","plate_width / 2"]}
 LAY_CABLE_ON_SIDE := {"bodies":["Holder"],"axis":[0,1,0],"angle":90,\
  "translate":["datum","datum","width / 2"]}
+LAY_PAPER_ON_SIDE := {"bodies":["Holder"],"axis":[0,1,0],"angle":90,\
+ "translate":["0","hook_reach","half_width"]}
 
 # Reads `solidcraft-cli eval` output and fails unless it holds one closed body.
 CHECK_BODY := import json, sys; d = json.load(sys.stdin); b = d['bodies']; \
@@ -31,7 +34,7 @@ help: ## Show available targets
 	{ sub(/:.*/, "", $$1); printf "  %-16s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
 .PHONY: build
-build: $(MODEL)/iholder-pro.stl $(CABLE)/cable-organizer.stl ## Build designs and print files
+build: $(MODEL)/iholder-pro.stl $(CABLE)/cable-organizer.stl $(PAPER)/paper-holder.stl ## Build designs and print files
 
 $(MODEL)/iholder-pro.sc: $(MODEL)/iholder-pro.json
 	$(SC) run $< --save $@ --quiet
@@ -57,8 +60,20 @@ $(SCRATCH)/cable-print.sc: $(CABLE)/cable-organizer.sc
 $(CABLE)/cable-organizer.stl: $(SCRATCH)/cable-print.sc
 	$(SC) run $< --out $@ --quiet
 
+$(PAPER)/paper-holder.sc: $(PAPER)/paper-holder.json
+	$(SC) run $< --save $@ --quiet
+	rm -f $@.bak
+
+$(SCRATCH)/paper-print.sc: $(PAPER)/paper-holder.sc
+	@mkdir -p $(SCRATCH)
+	$(SC) exec --in $< --save $@ solid.move '$(LAY_PAPER_ON_SIDE)' > /dev/null
+	rm -f $@.bak
+
+$(PAPER)/paper-holder.stl: $(SCRATCH)/paper-print.sc
+	$(SC) run $< --out $@ --quiet
+
 .PHONY: render
-render: $(RENDER_DEPS) render-cable ## Render both models (iholder-pro requires a GPU)
+render: $(RENDER_DEPS) render-cable render-paper ## Render all models on the GPU
 	@mkdir -p $(SCRATCH)
 	$(SC) run $(MODEL)/render/scene.json --in $(MODEL)/iholder-pro.sc \
 		--save $(SCRATCH)/scene.sc --quiet
@@ -78,6 +93,16 @@ render-cable: $(CABLE)/cable-organizer.sc $(CABLE)/render/scene.json ## Render t
 	$(SC) render $(SCRATCH)/cable-scene.sc --setup Back --overwrite \
 		--timeout 3600 --out $(CABLE)/render/back.png > /dev/null
 
+.PHONY: render-paper
+render-paper: $(PAPER)/paper-holder.sc $(PAPER)/render/scene.json ## Render the paper holder on the GPU
+	@mkdir -p $(SCRATCH)
+	$(SC) run $(PAPER)/render/scene.json --in $< --save $(SCRATCH)/paper-scene.sc --quiet
+	rm -f $(SCRATCH)/paper-scene.sc.bak
+	$(SC) render $(SCRATCH)/paper-scene.sc --setup Back --overwrite \
+		--timeout 3600 --out $(PAPER)/render/back.png > /dev/null
+	$(SC) render $(SCRATCH)/paper-scene.sc --setup Front --overwrite \
+		--timeout 3600 --out $(PAPER)/render/front.png > /dev/null
+
 .PHONY: check-model
 check-model: ## Build each script into scratch; require one closed body per model
 	@mkdir -p $(SCRATCH)
@@ -87,6 +112,9 @@ check-model: ## Build each script into scratch; require one closed body per mode
 	$(SC) run $(CABLE)/cable-organizer.json --save $(SCRATCH)/cable-check.sc --quiet
 	rm -f $(SCRATCH)/cable-check.sc.bak
 	$(SC) eval $(SCRATCH)/cable-check.sc | python3 -c "$(CHECK_BODY)"
+	$(SC) run $(PAPER)/paper-holder.json --save $(SCRATCH)/paper-check.sc --quiet
+	rm -f $(SCRATCH)/paper-check.sc.bak
+	$(SC) eval $(SCRATCH)/paper-check.sc | python3 -c "$(CHECK_BODY)"
 
 .PHONY: format
 format: ## Rewrite every Markdown file with Prettier
