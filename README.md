@@ -9,6 +9,8 @@ SolidCraft design, its print file and a README that documents it.
   organizer for thirteen 4 mm cables in groups of four, five and four.
 - **[paper-holder v1](paper-holder/v1/README.md)** — landscape A4 pocket for
   IKEA SKÅDIS with 50 mm of stack depth and a perforated front.
+- **[paper-holder v2](paper-holder/v2/README.md)** — two identical SKÅDIS
+  supports for the lower edge of a landscape A4 stack, printed on their sides.
 
 ## Development
 
